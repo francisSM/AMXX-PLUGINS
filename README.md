@@ -1,5 +1,8 @@
 # AMXX-PLUGINS
 
+[![Compile AMXX Plugins](https://github.com/francisSM/AMXX-PLUGINS/actions/workflows/compile.yml/badge.svg)](https://github.com/francisSM/AMXX-PLUGINS/actions/workflows/compile.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Colección personal de plugins y utilidades para **AMX Mod X** (Counter-Strike 1.6 / Half-Life Engine).
 
 Este repositorio contiene plugins modulares, optimizados y genéricos diseñados para ser utilizados en cualquier tipo de servidor (Público, Automix, CSDM, HNS, Kreedz, etc.) sin dependencias contextuales o cerradas a una comunidad en particular.
@@ -12,7 +15,11 @@ Cada plugin se encuentra organizado en su propio directorio independiente con la
 
 ```text
 AMXX-PLUGINS/
+├── .github/
+│   └── workflows/
+│       └── compile.yml        # Compilación automática en CI (Linux / amxxpc)
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── compiler/                  # Compilador Pawn AMX Mod X 1.10 (Windows y Linux)
 │   ├── amxxpc.exe / amxxpc
@@ -88,4 +95,4 @@ Contenido de la guía:
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia **MIT**. Eres libre de usar, modificar y distribuir estos plugins en tus servidores.
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
