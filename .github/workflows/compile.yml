@@ -1,0 +1,35 @@
+name: Compile AMXX Plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install 32-bit runtime libraries for amxxpc
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y libc6:i386 libstdc++6:i386
+
+      - name: Compile all Pawn plugins (.sma)
+        run: |
+          chmod +x compiler/amxxpc compiler/compile.sh
+          export LD_LIBRARY_PATH="$PWD/compiler:${LD_LIBRARY_PATH:-}"
+          shopt -s globstar nullglob
+          found=0
+          for file in plugins/**/*.sma; do
+            found=1
+            ./compiler/compile.sh "$(realpath "$file")"
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No .sma files found"
+            exit 1
+          fi
